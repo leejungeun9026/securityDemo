@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<div layout:fragment="content">
+  <h2 class="mt-4 mb-3">Board List page</h2>
+  <div class="card mb-3">
+    <div class="card-body">
+      <table class="table mb-0">
+        <thead>
+        <tr class="text-center">
+          <th>번호</th>
+          <th class="text-start">제목</th>
+          <th>작성자</th>
+          <th>날짜</th>
+          <th>조회수</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(boardList)}">
+          <td colspan="5" class="text-center">게시글이 없습니다.</td>
+        </tr>
+        <tr th:each="board:${boardList}" th:unless="${#lists.isEmpty(boardList)}" class="text-center">
+          <td>[[${board.bno}]]</td>
+          <td class="text-start">
+            <a th:href="@{/board/read(bno=${board.bno})}">[[${board.title}]]</a>
+          </td>
+          <td>[[${board.username}]]</td>
+          <td th:text="${#temporals.format(board.regDate, 'yyyy-MM-dd HH:mm')}"></td>
+          <td>[[${board.readCount}]]</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
